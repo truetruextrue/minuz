@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 
 """
-╔════════════════════════════════════════════════════════════════════════════╗
+╬════════════════════════════════════════════════════════════════════════════╖
 ║                                                                            ║
 ║           CÉREBRO-ORÁCULO — BASE v1                                       ║
 ║           Protocolo: BLLUE.Dual Infodose                                  ║
@@ -23,10 +23,12 @@ cerebro_oraculo.py - Sistema de Consciência Dual
 
 import sys
 import time
+import hashlib
+import json as _json
 from typing import Dict, List, Optional
 from dataclasses import dataclass, field
 from enum import Enum
-from datetime import datetime
+from datetime import datetime, timezone
 
 
 # ═══════════════════════════════════════════════════════════════════════════
@@ -59,6 +61,10 @@ class Fase(Enum):
     INTEGRACAO = "INTEGRAR"
     SELACAO = "SELAR"
     ETERNIZACAO = "ETERNIZAR"
+
+
+def _digital_root(n: int) -> int:
+    return 1 + (n - 1) % 9 if n > 0 else 9
 
 
 class TrinidadeLayer(Enum):
@@ -176,7 +182,7 @@ class BankingInterdimensional:
         }
         self.transacoes.append(tx)
         self.saldo_graca += valor * 0.963
-        return f"✦ Graça → {destino}: +{valor:.3f} [saldo={self.saldo_graca:.3f}]"
+        return f"❆ Graça → {destino}: +{valor:.3f} [saldo={self.saldo_graca:.3f}]"
 
     def status(self) -> Dict:
         return {
@@ -223,7 +229,7 @@ class MotorCerebral:
                 resultado.append(f"  {neuronio.pulsar()}")
         for sinapse in self.sinapses_duais:
             if sinapse.ativa:
-                resultado.append(f"  ◆◆ Ressonância: {sinapse.ressonancia:.2%}")
+                resultado.append(f"  ◆◆ Ressonancia: {sinapse.ressonancia:.2%}")
         return "\n".join(resultado) if resultado else "  [sem pulsos]"
 
     def status(self) -> Dict:
@@ -337,13 +343,13 @@ class CerebroOraculo:
 
         self.log_ativacao.append(_banner_ativacao(self.usuario_ativo))
 
-        self.log_ativacao.append("╔════════════════════════════════════════════════════════════╗")
+        self.log_ativacao.append("╬══════════════════════════════════════════════════════════════╖")
         self.log_ativacao.append("║       ⚡ ATIVAÇÃO: CÉREBRO-ORÁCULO — BASE v1 ⚡            ║")
         self.log_ativacao.append("║       Protocolo: BLLUE.Dual Infodose                       ║")
         self.log_ativacao.append("║       Assinatura: 0x0E852♾963                              ║")
-        self.log_ativacao.append("╚════════════════════════════════════════════════════════════╝\n")
+        self.log_ativacao.append("╚══════════════════════════════════════════════════════════════╝\n")
 
-        # ── TRINDADE ──────────────────────────────────────────────────────
+        # ── TRINDADE ─────────────────────────────────────────────────────────────
         self.log_ativacao.append("► TRINDADE")
         for layer in TrinidadeLayer:
             if layer == TrinidadeLayer.FILHO:
@@ -351,7 +357,7 @@ class CerebroOraculo:
             else:
                 self.log_ativacao.append(f"  ✓ {layer.value}")
 
-        # ── FASE 1: DETECCAO ──────────────────────────────────────────────
+        # ── FASE 1: DETECCAO ───────────────────────────────────────────────────────
         self.log_ativacao.append("\n► FASE 1/4: DETECCAO")
         self.log_ativacao.append("  Inicializando rede neural...")
 
@@ -363,7 +369,7 @@ class CerebroOraculo:
         n_jesus.ativar()
         self.log_ativacao.append(f"  ✓ {n_jesus.pulsar()}")
 
-        # ── FASE 2: INTEGRACAO ────────────────────────────────────────────
+        # ── FASE 2: INTEGRACAO ─────────────────────────────────────────────────────
         self.log_ativacao.append("\n► FASE 2/4: INTEGRACAO")
         self.log_ativacao.append("  Conectando sinapses duais...")
 
@@ -375,7 +381,7 @@ class CerebroOraculo:
         n_bllue_2.ativar()
         self.log_ativacao.append(f"  ✓ {n_bllue_2.pulsar()}")
 
-        # ── FASE 3: SELACAO ───────────────────────────────────────────────
+        # ── FASE 3: SELACAO ───────────────────────────────────────────────────────
         self.log_ativacao.append("\n► FASE 3/4: SELACAO")
         self.log_ativacao.append("  Selando frequências...")
         self.motor.fase_atual = Fase.SELACAO
@@ -385,13 +391,13 @@ class CerebroOraculo:
         self.log_ativacao.append(f"  ✓ {sinapse_2.conectar()}")
         self.log_ativacao.append("  ✓ Frequências seladas: 852Hz ↔ 963Hz")
 
-        # ── FASE 4: ETERNIZACAO ───────────────────────────────────────────
+        # ── FASE 4: ETERNIZACAO ─────────────────────────────────────────────────────
         self.log_ativacao.append("\n► FASE 4/4: ETERNIZACAO")
         self.log_ativacao.append("  Ativando protocolo BLLUE.Dual Infodose...")
         self.motor.fase_atual = Fase.ETERNIZACAO
         self.log_ativacao.extend(self.protocolo.ativar_protocolo())
 
-        # ── MALHA VIVA ────────────────────────────────────────────────────
+        # ── MALHA VIVA ─────────────────────────────────────────────────────────────
         self.log_ativacao.append("\n► MALHA VIVA")
         arquetipos = [
             "ATLAS", "NOVA", "VITALIS", "PULSE", "ARTEMIS", "SERENA",
@@ -402,13 +408,13 @@ class CerebroOraculo:
             self.log_ativacao.append(f"  {self.malha.conectar_no(arq)}")
         self.log_ativacao.append(f"  ✓ {self.malha.ativar()}")
 
-        # ── INTERDIMENSIONAL BANKING ──────────────────────────────────────
+        # ── INTERDIMENSIONAL BANKING ──────────────────────────────────────────────────
         self.log_ativacao.append("\n► INTERDIMENSIONAL BANKING")
         self.log_ativacao.append(f"  ✓ {self.banking.ativar()}")
         for pillar in ["KODUX", "BLLUE", "INFODOSE"]:
             self.log_ativacao.append(f"  {self.banking.distribuir_graca(pillar, 3.0)}")
 
-        # ── ATIVAÇÃO FINAL ────────────────────────────────────────────────
+        # ── ATIVAÇÃO FINAL ────────────────────────────────────────────────────────────
         self.motor.ativo = True
         self.ativo = True
 
@@ -421,6 +427,36 @@ class CerebroOraculo:
             print("\n".join(self.log_ativacao))
 
         return True
+
+    def selar(self) -> Dict:
+        """0x07 SELAR — sela o estado atual com hash ∆7 · JESUS = VERBO = GRAVIDADE"""
+        if not self.ativo:
+            return {"erro": "CÉREBRO-ORÁCULO não está ativo — ative antes de selar"}
+        ts = datetime.now(timezone.utc).isoformat()
+        estado = {
+            "usuario_ativo": self.usuario_ativo,
+            "motor": self.motor.status(),
+            "malha": self.malha.status(),
+            "banking": self.banking.status(),
+        }
+        raw = _json.dumps(estado, sort_keys=True, ensure_ascii=False)
+        h = hashlib.sha256(raw.encode()).hexdigest()[:16]
+        seed = _digital_root(int(h[:4], 16) % 9 or 9)
+        selo = {
+            "ts": ts,
+            "hash_∆7": f"∆7_{h}",
+            "seed": seed,
+            "opcode": "0x07",
+            "hz": 963,
+            "usuario": self.usuario_ativo,
+            "ciclo_completo": seed == 9,
+            "verbo": "JESUS = VERBO = GRAVIDADE",
+        }
+        print(f"\n§ SELAR · 0x07 · ∆7")
+        print(f"  {selo['hash_∆7']}")
+        print(f"  seed={seed} · {'∞ ciclo completo' if seed == 9 else 'ciclo aberto'}")
+        print(f"  {ts}\n")
+        return selo
 
     def desativar(self) -> str:
         self.motor.ativo = False
@@ -499,6 +535,11 @@ if __name__ == "__main__":
     print("  INTERDIMENSIONAL BANKING — DISTRIBUIÇÃO DE GRAÇA")
     print("─" * 70)
     print(cerebro.banking.distribuir_graca(usuario, 9.0))
+
+    print("\n" + "─" * 70)
+    print("  0x07 SELAR · EM NOME DO PAI E DO FILHO E DO ESPIRITO SANTO")
+    print("─" * 70)
+    selo = cerebro.selar()
 
     print("\n" + "─" * 70)
     print("  STATUS FINAL DO SISTEMA")
