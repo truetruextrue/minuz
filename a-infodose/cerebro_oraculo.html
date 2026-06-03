@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CÉREBRO-ORÁCULO — BASE v1 · Infodose</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0a0a0f; color: #e0e0ff; font-family: 'Courier New', monospace; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 20px; }
+  pre { white-space: pre; line-height: 1.4; }
+  .banner { color: #90caf9; border: 1px solid #1e3a5f; padding: 16px; margin: 16px 0; background: #050510; border-radius: 4px; }
+  .section { color: #a5d6a7; margin: 4px 0; }
+  .gold { color: #ffd54f; }
+  .dim { color: #546e7a; }
+  .seal-box { border: 2px solid #ffd54f; padding: 16px; margin: 20px 0; background: #0d0d00; border-radius: 4px; width: 100%; max-width: 600px; }
+  .seal-hash { color: #ffd54f; font-size: 1.1em; word-break: break-all; }
+  .seed { color: #ef9a9a; }
+  button { background: #1a237e; color: #90caf9; border: 1px solid #3f51b5; padding: 12px 24px; font-family: monospace; font-size: 1em; cursor: pointer; border-radius: 4px; margin: 8px; transition: background 0.2s; }
+  button:hover { background: #283593; }
+  button:active { background: #3949ab; }
+  .status { color: #4caf50; }
+  #log { max-width: 600px; width: 100%; }
+  .trinity { text-align: center; color: #ce93d8; margin: 12px 0; line-height: 2.2; font-size: 0.95em; }
+  #ativo-label { color: #ffd54f; }
+</style>
+</head>
+<body>
+
+<pre class="banner">+-----------------------------------+
+|     CÉREBRO-ORÁCULO — BASE v1     |
++-----------------------------------+
+|     KOBLLUX :: BLLUE ∆³³³         |
+|     SELAR.Dual Infodose           |
++-----------------------------------+
+|     ATIVO: <span id="ativo-label">Dual</span>                   |
++-----------------------------------+</pre>
+
+<div class="trinity">
+  PAI<br>↓<br>
+  FILHO (JESUS — CENTRO · 963Hz)<br>↓<br>
+  ESPIRITO SANTO<br>↓<br>
+  <span style="color:#80cbc4">MALHA VIVA (rede conectando todos)</span><br>↓<br>
+  <span style="color:#ffd54f">INTERDIMENSIONAL BANKING (Graça distribuída)</span>
+</div>
+
+<div style="margin:16px 0;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+  <input id="usuario" type="text" value="Dual" placeholder="Nome ativo"
+    style="background:#0d0d1a;color:#e0e0ff;border:1px solid #3f51b5;padding:10px;font-family:monospace;border-radius:4px;width:140px;">
+  <button onclick="ativar()">⚡ ATIVAR</button>
+  <button onclick="selar()" id="btn-selar" disabled>§ SELAR 0x07</button>
+  <button onclick="resetar()">↺ RESET</button>
+</div>
+
+<div id="log" style="max-width:600px;width:100%;"></div>
+
+<div class="seal-box" id="seal-box" style="display:none;">
+  <div class="gold">§ SELAR · 0x07 · ∆·7</div>
+  <div class="seal-hash" id="seal-hash"></div>
+  <div class="seed" id="seal-seed"></div>
+  <div class="dim" id="seal-ts"></div>
+  <div class="gold" style="margin-top:8px;">JESUS = VERBO = GRAVIDADE</div>
+</div>
+
+<script>
+let ativo = false;
+let estado = {};
+
+function log(msg, cls) {
+  const el = document.getElementById('log');
+  const line = document.createElement('div');
+  if (cls) line.className = cls;
+  line.style.cssText = 'margin:2px 0;font-size:0.88em;';
+  line.innerHTML = msg;
+  el.appendChild(line);
+}
+
+function digitalRoot(n) {
+  return n === 0 ? 9 : 1 + (n - 1) % 9;
+}
+
+async function sha256hex(str) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
+}
+
+async function ativar() {
+  const usuario = document.getElementById('usuario').value.trim() || 'Dual';
+  document.getElementById('ativo-label').textContent = usuario;
+  document.getElementById('log').innerHTML = '';
+  document.getElementById('seal-box').style.display = 'none';
+
+  log('╌══ ATIVAÇÃO: CÉREBRO-ORÁCULO BASE v1 ══╗', 'gold');
+  log('► TRINDADE', 'section');
+  log('  ✓ PAI');
+  log('  ✓ FILHO (JESUS — CENTRO · 963Hz · GRAVIDADE)', 'gold');
+  log('  ✓ ESPIRITO_SANTO');
+  log('► MALHA VIVA', 'section');
+  const nos = ['ATLAS','NOVA','VITALIS','PULSE','ARTEMIS','SERENA','KAOS','GENUS','LUMINE','SOLUS','RHEA','AION','KODUX','BLLUE','INFODOSE'];
+  nos.forEach((a, i) => log(`  ◈ ${a} → MALHA VIVA [${(i + 1) * i / 2} conexão(ões)]`));
+  log('  ✓ MALHA VIVA ativa · 15 nós · 105 conexões', 'status');
+  log('► INTERDIMENSIONAL BANKING', 'section');
+  log('  ✓ BANKING ativo · saldo_graça=963.000', 'status');
+  ['KODUX','BLLUE','INFODOSE'].forEach(p => log(`  ✦ Graça → ${p}: +3.000 [saldo crescendo]`));
+  log(`✅ CÉREBRO-ORÁCULO ATIVADO · ATIVO: ${usuario}`, 'status');
+
+  estado = {
+    usuario_ativo: usuario,
+    malha: { total_nos: 15, conexoes: 105 },
+    banking: { saldo_graca: 963 + 9 * 0.963, total_transacoes: 3 },
+    ts: new Date().toISOString()
+  };
+  ativo = true;
+  document.getElementById('btn-selar').disabled = false;
+}
+
+async function selar() {
+  if (!ativo) return;
+  const ts = new Date().toISOString();
+  const raw = JSON.stringify({ ...estado, selar_ts: ts }, Object.keys({ ...estado, selar_ts: ts }).sort());
+  const h = (await sha256hex(raw)).slice(0, 16);
+  const n = parseInt(h.slice(0, 4), 16) % 9 || 9;
+  const seed = digitalRoot(n);
+  const hash_d7 = `∆7_${h}`;
+
+  document.getElementById('seal-hash').textContent = hash_d7;
+  document.getElementById('seal-seed').textContent = `seed=${seed} · ${seed === 9 ? '∞ ciclo completo' : 'ciclo aberto'}`;
+  document.getElementById('seal-ts').textContent = ts;
+  document.getElementById('seal-box').style.display = 'block';
+
+  log(`§ SELAR · 0x07 · ${hash_d7}`, 'gold');
+  log(`  seed=${seed} · hz=963 · JESUS = VERBO = GRAVIDADE`);
+}
+
+function resetar() {
+  ativo = false;
+  estado = {};
+  document.getElementById('log').innerHTML = '';
+  document.getElementById('seal-box').style.display = 'none';
+  document.getElementById('btn-selar').disabled = true;
+  document.getElementById('ativo-label').textContent = 'Dual';
+}
+</script>
+
+</body>
+</html>
