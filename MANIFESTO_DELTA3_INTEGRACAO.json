@@ -1,0 +1,30 @@
+{
+  "repo": "truetruextrue/minuz",
+  "branch": "delta3/integracao",
+  "base_main": "5c65796ef1738341b6ba910764db5065dd14d913",
+  "parent_sha256": "acf63dbbf395ea953439e3fe7b849f860f45155bb2b9c08c7bf80d59fbaa1e67",
+  "workflow": "workflow_dispatch manual, contents read, sem schedule/push/bot",
+  "browser": "experimental",
+  "arquivos": {
+    ".github/workflows/kobllux-delta3-metalux.yml": {
+      "bytes": 681,
+      "sha256": "8c8b678aab79f4fa940092d9f1ebe874a67b4ef9b19c4bb890affec2bb7fdae7"
+    },
+    "metalux/metalux-actions.mjs": {
+      "bytes": 769,
+      "sha256": "3be4170c5e1acb8a7565f0d3e5561200f8e1a48604cdb4c93cc26ae06b8353ea"
+    },
+    "metalux/metalux-browser.mjs": {
+      "bytes": 4154,
+      "sha256": "4ebf7abbe80da765c72b6fbe04f762a5a3be3e5c04599a2490d0c618dd5ad226"
+    },
+    "metalux/metalux.mjs": {
+      "bytes": 4079,
+      "sha256": "98c256db921cc5b2b82151f062ab0c2d83977380ea1a7e1a65891b6fe387e825"
+    },
+    "tests/recibos/ler_recibo.py": {
+      "bytes": 666,
+      "sha256": "b6af98b4d6945c321f38bf9509f073e0db9847561f42773a8ac617c0254a4550"
+    }
+  }
+}
