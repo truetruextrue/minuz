@@ -1,0 +1,22 @@
+name: "KOBLLUX · DELTA3 METALUX"
+on:
+  workflow_dispatch:
+    inputs:
+      metalux_request:
+        description: "Pedido Metalux JSON kobllux.metalux.request.v1"
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  metalux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: "20"}
+      - name: "METALUX · selar recibo"
+        env: {METALUX_REQUEST: "${{ inputs.metalux_request }}"}
+        run: node metalux/metalux-actions.mjs
+      - uses: actions/upload-artifact@v4
+        with: {name: metalux-receipt, path: metalux-receipt.json, if-no-files-found: error}
